@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+</head>
+<body>
+
+    <h1>Customers</h1>
+
+    <a href="/customers/add">Add Customer</a>
+
+    <br><br>
+
+    {% if customers %}
+
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.email }}</td>
+                <td>{{ customer.phone }}</td>
+                <td>{{ customer.address }}</td>
+                
+                <td>
+    <a href="/customers/edit/{{ customer.id }}">Edit</a>
+
+    <form method="POST"
+          action="/customers/delete/{{ customer.id }}"
+          style="display:inline;">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>No customers yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

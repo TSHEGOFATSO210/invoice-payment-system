@@ -4,7 +4,8 @@ from flask_login import LoginManager
 from flask_login import login_required, current_user
 
 db = SQLAlchemy()
-Login_manager = LoginManager()
+login_manager = LoginManager()
+
 
 def create_app():
     app = Flask(__name__)
@@ -14,23 +15,24 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)
-    Login_manager.init_app(app)
-    Login_manager.login_view = "auth.login"
 
-    @Login_manager.user_loader
+    login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+
+    from . import models
+    from .auth import auth
+    from .customers import customers
+
+    app.register_blueprint(auth)
+    app.register_blueprint(customers)
+
+    @login_manager.user_loader
     def load_user(user_id):
         from .models import User
         return User.query.get(int(user_id))
 
-
-    from . import models
-    from .auth import auth
-
-    app.register_blueprint(auth)
-
     with app.app_context():
         db.create_all()
-    
 
     @app.route("/")
     def home():
@@ -39,15 +41,18 @@ def create_app():
 
         <a href="/register">Register</a>
         <br><br>
-        <a href="/login"></a>
+        <a href="/login">Login</a>
         """
-     
+
     @app.route("/dashboard")
     @login_required
     def dashboard():
         return f"""
             <h1>Dashboard</h1>
             <p>Welcome, {current_user.name}!</p>
+            <a href="/customers">Customers</a>
+            <br><br>
             <a href="/logout">Logout</a>
         """
-    return app         
+
+    return app
