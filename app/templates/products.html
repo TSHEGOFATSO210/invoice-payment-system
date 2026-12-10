@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products & Services</title>
+</head>
+<body>
+
+    <h1>Products & Services</h1>
+
+    <a href="/products/add">Add Product</a>
+
+    <br><br>
+
+    {% if products %}
+
+        
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price (ZAR)</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>R {{ "%.2f"|format(product.price) }}</td>
+
+        <td>
+            <a href="/products/edit/{{ product.id }}">Edit</a>
+
+            <form method="POST"
+                  action="/products/delete/{{ product.id }}"
+                  style="display:inline;">
+
+                <button type="submit">Delete</button>
+
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+
+    {% else %}
+
+        <p>No products or services added yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

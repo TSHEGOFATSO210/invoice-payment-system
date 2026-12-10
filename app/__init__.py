@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_login import login_required, current_user
 
+
 db = SQLAlchemy()
 login_manager = LoginManager()
 
@@ -22,9 +23,11 @@ def create_app():
     from . import models
     from .auth import auth
     from .customers import customers
+    from .products import products
 
     app.register_blueprint(auth)
     app.register_blueprint(customers)
+    app.register_blueprint(products)
 
     @login_manager.user_loader
     def load_user(user_id):
@@ -53,6 +56,8 @@ def create_app():
             <a href="/customers">Customers</a>
             <br><br>
             <a href="/logout">Logout</a>
+            <a href="/products">Products & Services</a>
+            <br><br>
         """
 
     return app

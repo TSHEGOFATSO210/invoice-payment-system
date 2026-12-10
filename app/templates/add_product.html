@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+</head>
+<body>
+
+    <h1>Add Product or Service</h1>
+
+    <form method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+
+        <br><br>
+
+        <label>Price (ZAR):</label>
+        <input type="number"
+               name="price"
+               step="0.01"
+               min="0.01"
+               required>
+
+        <br><br>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <br>
+
+    <a href="/products">Back to Products</a>
+
+</body>
+</html>
